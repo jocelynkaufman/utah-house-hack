@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-358KNRXBWX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (/^(www\.)?utahhousehack\.com$/.test(location.hostname)) {
+    gtag('config', 'G-358KNRXBWX');
+  }
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+
+<title>Utah House Hack — Links</title>
+<meta name="description" content="Utah House Hack links: run your numbers in the calculator, get our guides on house hacking in Utah, and talk it through on a free call.">
+<link rel="canonical" href="https://utahhousehack.com/links/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utahhousehack.com/links/">
+<meta property="og:title" content="Utah House Hack — Links">
+<meta property="og:description" content="Run your numbers, get our guides, or book a free call.">
+<meta property="og:image" content="https://utahhousehack.com/logo.png">
+<meta property="og:site_name" content="Utah House Hack">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/logo-icon.png">
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css">
+
+<style>
+  /* ===== Link-in-bio layout ===== */
+  body {
+    background: #f6f8f8;
+    min-height: 100vh;
+  }
+  .links-page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .links-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0 0.25rem;
+  }
+  .links-header img {
+    width: 72px;
+    height: auto;
+    margin-bottom: 0.25rem;
+  }
+  .links-header h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-dark-green);
+    margin: 0;
+    line-height: 1.2;
+  }
+  .links-header p {
+    margin: 0;
+    color: #4b5a5b;
+    font-size: 0.95rem;
+    max-width: 320px;
+  }
+  .links-socials {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .links-socials a {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e3eaea;
+    color: var(--brand-dark-green);
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .links-socials a:hover {
+    background: var(--brand-dark-green);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .links-socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .links-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.3;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    box-sizing: border-box;
+  }
+  .links-btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+  .links-btn-primary {
+    background: var(--brand-dark-green);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(57, 86, 89, 0.22);
+  }
+  .links-btn-primary:hover {
+    background: var(--brand-dark-green-hover);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(57, 86, 89, 0.28);
+  }
+  .links-btn-outline {
+    background: #fff;
+    color: var(--brand-dark-green);
+    border: 1.5px solid var(--brand-light-green);
+  }
+  .links-btn-outline:hover {
+    background: rgba(186, 217, 217, 0.25);
+    color: var(--brand-dark-green);
+  }
+
+  .links-form-card {
+    background: #fff;
+    border: 1px solid #e3eaea;
+    border-radius: 16px;
+    padding: 1.25rem 1.25rem 1.5rem;
+    box-shadow: 0 6px 20px rgba(57, 86, 89, 0.06);
+  }
+  .links-form-card h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--brand-dark-green);
+    margin: 0 0 0.5rem;
+    line-height: 1.3;
+  }
+  .links-form-card .links-form-note {
+    color: #5b6a6b;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  #links-form iframe {
+    width: 100%;
+    border: 0;
+  }
+
+  .links-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .links-divider {
+    border: none;
+    border-top: 1px solid #e3eaea;
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .links-footer {
+    text-align: center;
+    color: #6a7879;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    padding-top: 1rem;
+  }
+  .links-footer a { color: #4b5a5b; text-decoration: underline; }
+  .links-footer a:hover { color: var(--brand-dark-green); }
+  .links-footer p { margin: 0 0 0.5rem; }
+  .links-footer .links-footer-legal { margin-bottom: 0; color: #87908f; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+<main class="links-page" data-link-location="links_page">
+
+  <section class="links-header">
+    <img src="/logo-icon.png" alt="Utah House Hack logo" width="72" height="108">
+    <h1>Utah House Hack</h1>
+    <p>Afford a home in Utah by house hacking.</p>
+    <div class="links-socials" aria-label="Social profiles">
+      <a href="https://www.instagram.com/utahhousehack" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.3-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.1.4-.3 1-.3 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.3 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.1 1 .3 2.1.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.3.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.1-.4.3-1 .3-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.3-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.1-1-.3-2.1-.3-1.2-.1-1.6-.1-4.7-.1zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zm5.2-3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@utahhousehack" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.8 4.8 0 01-3.1-1.1 4.8 4.8 0 01-1.6-2.7h-3.1v13.5c0 1.3-1 2.3-2.3 2.3a2.3 2.3 0 010-4.6c.2 0 .4 0 .6.1V10.2c-.2 0-.4 0-.6 0a5.5 5.5 0 100 11 5.5 5.5 0 005.5-5.5V9.9a7.9 7.9 0 004.6 1.5V8.2a4.9 4.9 0 01-2.1-.5l1.1-2z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@utahhousehack" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2c-.3-1-1-1.8-2-2C19.4 3.7 12 3.7 12 3.7s-7.4 0-9.5.5c-1 .3-1.8 1-2 2C0 8.3 0 12 0 12s0 3.7.5 5.8c.3 1 1 1.8 2 2 2.1.5 9.5.5 9.5.5s7.4 0 9.5-.5c1-.3 1.8-1 2-2 .5-2.1.5-5.8.5-5.8s0-3.7-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/utahhousehack" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.8v8h3.1z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <a class="links-btn links-btn-primary" href="/utah-house-hack-calculator/" data-link-text="Run your house hack numbers">
+    Run your house hack numbers
+  </a>
+
+  <div class="links-form-card">
+    <h2>Want a second set of eyes on your house hack numbers?</h2>
+    <p class="links-form-note">Form coming soon &mdash; in the meantime, use the calculator above or book a free call below.</p>
+    <!-- GHL LINKS FORM EMBED GOES HERE -->
+    <div id="links-form" hidden></div>
+  </div>
+
+  <div class="links-stack">
+    <a class="links-btn links-btn-outline" href="/what-is-house-hacking-utah/" data-link-text="Start here: what is house hacking?">
+      Start here: what is house hacking?
+    </a>
+    <a class="links-btn links-btn-outline" href="/afford-your-first-utah-home/" data-link-text="How to afford your first Utah home">
+      How to afford your first Utah home
+    </a>
+    <a class="links-btn links-btn-outline" href="/starter-home-to-dream-home-utah/" data-link-text="Starter home → dream home">
+      Starter home &rarr; dream home
+    </a>
+    <a class="links-btn links-btn-outline" href="/blog/" data-link-text="All guides">
+      All guides
+    </a>
+  </div>
+
+  <hr class="links-divider">
+
+  <a class="links-btn links-btn-outline"
+     id="links-book-call"
+     href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=social&utm_campaign=linkinbio&utm_content=uhhLinks&booking_source=utahhousehack.com"
+     target="_blank"
+     rel="noopener"
+     data-link-location="links_page">
+    Talk it through on a free call
+  </a>
+
+  <footer class="links-footer">
+    <p>Utah House Hack is a project of <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=linkspage" target="_blank" rel="noopener">Stodd Group</a>, a real estate team brokered by Canovo Group. Equal Housing Opportunity.</p>
+    <p><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
+    <p class="links-footer-legal">Educational content only. Not legal, tax or lending advice.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  // --- Parse incoming UTM parameters from this page's URL ---
+  var params = new URLSearchParams(location.search);
+  var utms = {};
+  params.forEach(function(v, k){ if (k.indexOf('utm_') === 0) utms[k] = v; });
+
+  // --- Map utm_source to a short platform code for the booking URL ---
+  var source = (utms.utm_source || '').toLowerCase();
+  var codeMap = { instagram: 'IG', tiktok: 'TT', youtube: 'YT', facebook: 'FB' };
+  var code = codeMap[source] || 'Links';
+
+  var bookBtn = document.getElementById('links-book-call');
+  if (bookBtn) {
+    try {
+      var url = new URL(bookBtn.href);
+      url.searchParams.set('utm_source', 'utahhousehack');
+      url.searchParams.set('utm_medium', 'social');
+      url.searchParams.set('utm_campaign', 'linkinbio');
+      url.searchParams.set('utm_content', 'uhh' + code);
+      url.searchParams.set('booking_source', 'utahhousehack.com');
+      bookBtn.href = url.toString();
+    } catch (e) {}
+  }
+
+  // --- Append page UTMs to the GHL form iframe once it is embedded ---
+  function appendUtmsToIframe(iframe) {
+    if (!iframe || !iframe.src || iframe.dataset.utmApplied === '1') return;
+    var keys = Object.keys(utms);
+    if (keys.length === 0) { iframe.dataset.utmApplied = '1'; return; }
+    try {
+      var u = new URL(iframe.src, location.origin);
+      keys.forEach(function(k){ u.searchParams.set(k, utms[k]); });
+      iframe.src = u.toString();
+      iframe.dataset.utmApplied = '1';
+    } catch (e) {}
+  }
+  var formHost = document.getElementById('links-form');
+  if (formHost) {
+    var existing = formHost.querySelector('iframe');
+    if (existing) appendUtmsToIframe(existing);
+    var mo = new MutationObserver(function(mutations){
+      mutations.forEach(function(m){
+        m.addedNodes && m.addedNodes.forEach(function(node){
+          if (node.nodeType !== 1) return;
+          if (node.tagName === 'IFRAME') appendUtmsToIframe(node);
+          var nested = node.querySelector && node.querySelector('iframe');
+          if (nested) appendUtmsToIframe(nested);
+        });
+      });
+    });
+    mo.observe(formHost, { childList: true, subtree: true });
+  }
+
+  // --- GA4 links_click event for guide + calculator buttons ---
+  // (The go.stoddgroup.com booking button is handled by /js/track.js as book_call_click.)
+  document.addEventListener('click', function(e){
+    if (typeof window.gtag !== 'function') return;
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || !a.href) return;
+    if (a.id === 'links-book-call') return;
+    if (a.closest('.links-socials')) return;
+    if (a.closest('.links-footer')) return;
+    if (!a.classList.contains('links-btn')) return;
+    var text = a.getAttribute('data-link-text') || (a.textContent || '').trim();
+    window.gtag('event', 'links_click', {
+      link_text: text,
+      link_url: a.href,
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  }, { passive: true });
+})();
+</script>
+
+<script defer src="/js/track.js"></script>
+
+</body>
+</html>
