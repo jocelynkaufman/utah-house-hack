@@ -84,10 +84,8 @@
 
 <section>
   <div class="container-narrow">
-    <div style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; max-width: 640px; margin: 0 auto;">
-      <!-- HighLevel form placeholder &mdash; swap src with real form embed URL when ready -->
-      <iframe src="about:blank" style="width:100%; min-height:420px; border:0; border-radius:var(--radius);" title="Contact form (placeholder)" id="contact-form-placeholder"></iframe>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">Form ID placeholder. Replace with the real HighLevel embed when the form is created.</p>
+    <div id="contact-form-card" style="background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; max-width: 640px; margin: 0 auto; overflow: hidden;">
+      <div id="contact-form"></div>
     </div>
 
     <div style="margin-top: 3rem; text-align: center;">
@@ -169,8 +167,41 @@
       hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
+
+  // GHL contact form — build iframe with page UTMs so GHL records the source.
+  (function(){
+    var host = document.getElementById('contact-form');
+    if (!host) return;
+    var params = new URLSearchParams(location.search);
+    var formId = 'LSpnJTCck022p716pmNd';
+    var formUrl = new URL('https://go.stoddgroup.com/widget/form/' + formId);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+      var v = params.get(k);
+      if (v) formUrl.searchParams.set(k, v);
+    });
+    var iframe = document.createElement('iframe');
+    iframe.src = formUrl.toString();
+    iframe.style.cssText = 'display:block;width:100%;min-height:720px;background:transparent;border:none;';
+    iframe.id = 'inline-' + formId;
+    iframe.title = 'Utah House Hack - Contact Us';
+    iframe.setAttribute('data-layout', "{'id':'INLINE'}");
+    iframe.setAttribute('data-trigger-type', 'alwaysShow');
+    iframe.setAttribute('data-trigger-value', '');
+    iframe.setAttribute('data-activation-type', 'alwaysActivated');
+    iframe.setAttribute('data-activation-value', '');
+    iframe.setAttribute('data-deactivation-type', 'neverDeactivate');
+    iframe.setAttribute('data-deactivation-value', '');
+    iframe.setAttribute('data-form-name', 'Utah House Hack - Contact Us');
+    iframe.setAttribute('data-height', '720');
+    iframe.setAttribute('data-layout-iframe-id', 'inline-' + formId);
+    iframe.setAttribute('data-form-id', formId);
+    iframe.setAttribute('data-cookie-consent', 'true');
+    iframe.setAttribute('data-cookie-consent-provider', 'auto');
+    host.appendChild(iframe);
+  })();
 </script>
 
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script defer src="/js/track.js"></script>
 
 </body>
