@@ -32,6 +32,7 @@
 <link rel="apple-touch-icon" href="/logo-icon.png">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/logo-icon.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/css/main.css">
 
 <style>
@@ -195,7 +196,7 @@
 <main class="links-page" data-link-location="links_page">
 
   <section class="links-header">
-    <img src="/logo-icon.png" alt="Utah House Hack logo" width="72" height="108">
+    <img src="/logo-icon.webp" alt="Utah House Hack logo" width="72" height="108" fetchpriority="high" loading="eager" decoding="async">
     <h1>Utah House Hack</h1>
     <p>Afford a home in Utah by house hacking.</p>
     <div class="links-socials" aria-label="Social profiles">
@@ -258,6 +259,13 @@
     Talk it through on a free call
   </a>
 
+  <a class="links-btn links-btn-outline"
+     id="links-wwj"
+     href="/utah-house-hacking-realtor-jocelyn-stoddard/?utm_source=Links&utm_medium=social&utm_campaign=linkinbio"
+     data-link-text="Work with Jocelyn">
+    Work with Jocelyn
+  </a>
+
   <footer class="links-footer">
     <p>Utah House Hack is a project of <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=linkspage" target="_blank" rel="noopener">Stodd Group</a>, a real estate team brokered by Canovo Group. Equal Housing Opportunity.</p>
     <p><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-and-conditions/">Terms &amp; Conditions</a></p>
@@ -294,16 +302,41 @@
     } catch (e) {}
   }
 
-  // --- GHL form: collapsible, lazy-loaded on first expand ---
+  // --- Work With Jocelyn button: carry incoming utm_source through ---
+  var wwjBtn = document.getElementById('links-wwj');
+  if (wwjBtn) {
+    try {
+      var wwjUrl = new URL(wwjBtn.href, location.origin);
+      if (utms.utm_source) {
+        wwjUrl.searchParams.set('utm_source', utms.utm_source);
+      }
+      wwjUrl.searchParams.set('utm_medium', 'social');
+      wwjUrl.searchParams.set('utm_campaign', 'linkinbio');
+      wwjBtn.href = wwjUrl.toString();
+    } catch (e) {}
+  }
+
+  // --- GHL form: collapsible, script + iframe both lazy-loaded on first expand ---
   var formCard = document.getElementById('links-form-card');
   var formHost = document.getElementById('links-form');
   var formToggle = document.getElementById('links-form-toggle');
   var formArrow = formToggle && formToggle.querySelector('.links-form-arrow');
   var iframeBuilt = false;
+  var embedScriptLoaded = false;
   var formOpenedOnce = false;
+
+  function loadFormEmbedScript() {
+    if (embedScriptLoaded) return;
+    embedScriptLoaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://go.stoddgroup.com/js/form_embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
 
   function buildFormIframe() {
     if (iframeBuilt || !formHost) return;
+    loadFormEmbedScript();
     var formId = 't8SxGOJOBjwzIFj6PuCD';
     var formUrl = new URL('https://go.stoddgroup.com/widget/form/' + formId);
     ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
@@ -391,7 +424,6 @@
 })();
 </script>
 
-<script src="https://go.stoddgroup.com/js/form_embed.js" defer></script>
 <script defer src="/js/track.js"></script>
 
 </body>
