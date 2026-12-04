@@ -267,10 +267,10 @@
         <div class="calc-group">
           <label for="loanType">Loan type</label>
           <select id="loanType">
-            <option value="fha" selected>FHA (3.5% down, 1&ndash;4 units)</option>
-            <option value="conv5">Conventional (5% down, 2&ndash;4 units)</option>
-            <option value="conv97">Conventional 97 (3% down, SFR, first-time)</option>
-            <option value="va">VA (0% down, veteran)</option>
+            <option value="fha" selected>FHA (1&ndash;4 units)</option>
+            <option value="conv5">Conventional (2&ndash;4 units, owner-occupied)</option>
+            <option value="conv97">Conventional 97 (SFR, first-time buyer)</option>
+            <option value="va">VA (veteran)</option>
             <option value="none">No mortgage insurance</option>
           </select>
           <span class="hint">Determines MI/PMI treatment in the math.</span>
@@ -352,17 +352,19 @@
 
     </div>
 
+    <div class="callout callout-orange" style="margin: 2rem 0;">
+      <p><strong>Hypothetical example for illustration only. Not a loan offer. Rates, payments and terms vary; talk to a lender.</strong></p>
+      <p style="margin-top: 0.5rem; font-size: 0.95rem;">For education only. Not legal, tax, lending or investment advice. Talk to a qualified lender, tax professional or attorney about your situation.</p>
+    </div>
+
     <div class="calc-notes">
       <strong style="color: var(--brand-dark-green);">How this calculator works:</strong>
       <ul>
-        <li><strong>FHA MI:</strong> 1.75% upfront financed into the loan + 0.55% annual on the base loan amount, divided by 12 (approximation of the standard FHA MIP for loans with LTV &gt; 95%).</li>
-        <li><strong>Conventional 5% down (2&ndash;4 unit):</strong> approximated at 0.65% annual PMI. Actual PMI depends on your credit score and lender; real quotes may be higher or lower.</li>
-        <li><strong>Conventional 97 (3% down, SFR):</strong> approximated at 0.85% annual PMI.</li>
-        <li><strong>VA:</strong> no monthly mortgage insurance. The 2.15% funding fee for first-use 0%-down is treated as financed and included in the loan amount.</li>
-        <li><strong>Cash to close:</strong> down payment + roughly 3% of price for closing costs and prepaids. Your actual costs depend on lender fees, title, and prepaids.</li>
-        <li><strong>Break-even rent:</strong> the monthly rent your rented unit(s) would need to produce to get your out-of-pocket to $0 (after vacancy allowance).</li>
+        <li><strong>Mortgage insurance:</strong> the calculator uses rough approximations of program-level mortgage insurance for FHA, conventional, and VA to show the shape of the math. Actual MIP, PMI, and VA funding-fee structures depend on loan size, LTV, credit, and current program rules &mdash; a lender&rsquo;s quote is the only accurate number.</li>
+        <li><strong>Cash to close:</strong> down payment plus roughly three percent of price as a placeholder for closing costs and prepaids. Your actual cash-to-close depends on lender fees, title, insurance, and prepaid taxes.</li>
+        <li><strong>Break-even rent:</strong> the monthly rent your rented unit(s) would need to produce for your out-of-pocket to be roughly zero after a vacancy allowance.</li>
       </ul>
-      <p style="margin-top: 1.25rem;">This calculator is for education only and does not constitute a loan estimate, pre-qualification, or any form of financial advice. Confirm actual numbers with a licensed Utah lender before acting.</p>
+      <p style="margin-top: 1.25rem;">This calculator is a hypothetical modeling tool for education only and does not constitute a loan estimate, pre-qualification, offer of credit, or any form of financial, legal, or tax advice. Interest rates, payment amounts, and loan terms vary. Confirm actual numbers with a licensed Utah lender before acting.</p>
     </div>
 
     <!-- CTA -->
@@ -427,6 +429,7 @@
     </div>
     <div class="footer-bottom">
       <div class="footer-compliance">
+        <p style="margin: 0 0 0.75rem 0;">For education only. Not legal, tax, lending or investment advice. Talk to a qualified lender, tax professional or attorney about your situation.</p>
         Utah House Hack is a project of <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">Stodd Group</a>, a real estate team brokered by Canovo Group. Equal Housing Opportunity.
       </div>
       <div>&copy; <span id="year"></span> Utah House Hack</div>
