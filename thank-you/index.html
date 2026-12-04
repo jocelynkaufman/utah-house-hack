@@ -178,6 +178,19 @@
       hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
+  // GA4 generate_lead event — form_name comes from the ?form= query parameter
+  // that a submitting form redirects here with (e.g. /thank-you/?form=links).
+  (function(){
+    if (typeof window.gtag !== 'function') return;
+    var params = new URLSearchParams(location.search);
+    var formName = params.get('form');
+    if (!formName) return;
+    window.gtag('event', 'generate_lead', {
+      form_name: formName,
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  })();
 </script>
 
 <script defer src="/js/track.js"></script>

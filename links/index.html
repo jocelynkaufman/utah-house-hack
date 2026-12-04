@@ -157,9 +157,13 @@
     font-size: 0.9rem;
     margin: 0;
   }
+  #links-form { margin-top: 0.75rem; }
   #links-form iframe {
     width: 100%;
+    min-height: 540px;
+    background: transparent;
     border: 0;
+    display: block;
   }
 
   .links-stack {
@@ -216,10 +220,8 @@
   </a>
 
   <div class="links-form-card">
-    <h2>Want a second set of eyes on your house hack numbers?</h2>
-    <p class="links-form-note">Form coming soon &mdash; in the meantime, use the calculator above or book a free call below.</p>
-    <!-- GHL LINKS FORM EMBED GOES HERE -->
-    <div id="links-form" hidden></div>
+    <h2>Have a question or want help with your numbers?</h2>
+    <div id="links-form"></div>
   </div>
 
   <div class="links-stack">
@@ -281,33 +283,34 @@
     } catch (e) {}
   }
 
-  // --- Append page UTMs to the GHL form iframe once it is embedded ---
-  function appendUtmsToIframe(iframe) {
-    if (!iframe || !iframe.src || iframe.dataset.utmApplied === '1') return;
-    var keys = Object.keys(utms);
-    if (keys.length === 0) { iframe.dataset.utmApplied = '1'; return; }
-    try {
-      var u = new URL(iframe.src, location.origin);
-      keys.forEach(function(k){ u.searchParams.set(k, utms[k]); });
-      iframe.src = u.toString();
-      iframe.dataset.utmApplied = '1';
-    } catch (e) {}
-  }
+  // --- Build the GHL form iframe src with the page's UTMs + social_platform ---
   var formHost = document.getElementById('links-form');
-  if (formHost) {
-    var existing = formHost.querySelector('iframe');
-    if (existing) appendUtmsToIframe(existing);
-    var mo = new MutationObserver(function(mutations){
-      mutations.forEach(function(m){
-        m.addedNodes && m.addedNodes.forEach(function(node){
-          if (node.nodeType !== 1) return;
-          if (node.tagName === 'IFRAME') appendUtmsToIframe(node);
-          var nested = node.querySelector && node.querySelector('iframe');
-          if (nested) appendUtmsToIframe(nested);
-        });
-      });
+  if (formHost && !formHost.querySelector('iframe')) {
+    var allowedPlatforms = { instagram: 1, tiktok: 1, youtube: 1, facebook: 1 };
+    var formId = 't8SxGOJOBjwzIFj6PuCD';
+    var formUrl = new URL('https://go.stoddgroup.com/widget/form/' + formId);
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
+      if (utms[k]) formUrl.searchParams.set(k, utms[k]);
     });
-    mo.observe(formHost, { childList: true, subtree: true });
+    if (source && allowedPlatforms[source]) {
+      formUrl.searchParams.set('social_platform', source);
+    }
+    var iframe = document.createElement('iframe');
+    iframe.src = formUrl.toString();
+    iframe.id = 'inline-' + formId;
+    iframe.title = 'Utah House Hack - links form';
+    iframe.setAttribute('data-layout', "{'id':'INLINE'}");
+    iframe.setAttribute('data-trigger-type', 'alwaysShow');
+    iframe.setAttribute('data-trigger-value', '');
+    iframe.setAttribute('data-activation-type', 'alwaysActivated');
+    iframe.setAttribute('data-activation-value', '');
+    iframe.setAttribute('data-deactivation-type', 'neverDeactivate');
+    iframe.setAttribute('data-deactivation-value', '');
+    iframe.setAttribute('data-form-name', 'Utah House Hack - links form');
+    iframe.setAttribute('data-height', '540');
+    iframe.setAttribute('data-layout-iframe-id', 'inline-' + formId);
+    iframe.setAttribute('data-form-id', formId);
+    formHost.appendChild(iframe);
   }
 
   // --- GA4 links_click event for guide + calculator buttons ---
@@ -331,6 +334,7 @@
 })();
 </script>
 
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script defer src="/js/track.js"></script>
 
 </body>
