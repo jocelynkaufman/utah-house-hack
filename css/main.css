@@ -546,7 +546,24 @@ section { padding: 4rem 0; }
 }
 .site-footer a:hover { color: var(--brand-orange); text-decoration: none; }
 
-.footer-brand img { height: 46px; margin-bottom: 1rem; filter: brightness(0) invert(1); }
+.footer-brand .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.footer-brand .footer-logo img {
+  height: 56px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+.footer-brand .footer-logo span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
 .footer-brand .tagline {
   font-size: 0.9rem;
   color: rgba(255,255,255,0.75);
