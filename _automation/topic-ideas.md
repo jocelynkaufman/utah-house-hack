@@ -33,26 +33,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 
 -->
 
-### 1. Using an FHA Loan on a Utah Duplex: How It Works for House Hackers
-- **Proposal type**: NEW
-- **Primary keyword**: fha loan duplex utah
-- **Secondary keywords / LSI variants**: fha 2 unit loan limit utah, fha self sufficiency test, fha rental income duplex, fha vs conventional duplex, owner occupied duplex loan utah
-- **Search intent**: commercial
-- **Volume gut-check**: med
-- **Competitor coverage gap**: utahlowrate.com/fha-multifamily-loans-utah (Sep 2026) is a lender sales page: no 2-unit county limits, no explanation of how lenders count projected rent, no worked example, no reserves section. lower.com/mortgages/fha-loan/utah (updated Dec 2026) has an empty county table with 1-unit figures only and nothing on rent counting or the self-sufficiency test. citycreekmortgage.com still quotes 2023 FHA limits.
-- **PAA questions**:
-  1. Are duplexes eligible for FHA loans?
-  2. What is the FHA loan limit in Utah?
-  3. How hard is it to get a loan for a duplex?
-  4. What disqualifies you for an FHA loan?
-- **Cluster back-link candidates**: afford-your-first-utah-home, utah-house-hack-calculator, what-is-house-hacking-utah
-- **Tags**: financing, strategies
-- **Compliance exposure**: Reg Z
-- **Angle**: The FHA rules a duplex buyer actually runs into: 2-unit county limits for the 8 service counties, occupancy rules, how lenders count projected rent, and why self-sufficiency applies only to 3–4 units. Labeled hypothetical, plus a "get a current quote" CTA.
-- **Why it ranks**: Every ranking page is a lender sales page with no county 2-unit limits and no worked example.
-- **Writer notes**: fha.com's limits page is paywalled; pull 2026 2-unit county limits from HUD's FHA limit lookup.
-
-### 2. House Hacking Taxes: What Utah Owner-Occupants Can Deduct (and What Happens When You Sell)
+### 1. House Hacking Taxes: What Utah Owner-Occupants Can Deduct (and What Happens When You Sell)
 - **Proposal type**: NEW
 - **Primary keyword**: house hacking taxes
 - **Secondary keywords / LSI variants**: house hacking depreciation, rental portion of primary residence, section 121 depreciation recapture, renting rooms in your home taxes, utah income tax rental property
@@ -70,7 +51,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: No ranking page works the sale math or mentions Utah.
 - **Writer notes**: Utah flat rate is 4.5% for 2025; confirm the 2026 rate (tax.utah.gov updates in early January) before stating it. Cross-link to the Utah Investor Hub tax-benefits post rather than compete with it.
 
-### 3. How to Rent Out Rooms in Your House in Utah (Legally)
+### 2. How to Rent Out Rooms in Your House in Utah (Legally)
 - **Proposal type**: NEW
 - **Primary keyword**: how to rent out rooms in my house utah
 - **Secondary keywords / LSI variants**: rent by the room utah rules, unrelated occupants limit utah, room rental lease utah, utah rental business license, can i rent out 3 rooms in my house
@@ -89,7 +70,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: The SERP is listings and forum threads, with no Utah-specific owner guide.
 - **Writer notes**: The current text of the unrelated-occupant statute (Utah Code 10-9a-505.5 or its recodified successor) and Provo/Logan limits were NOT verified at research time; verify before stating any number. Frame around rental demand near universities, never tenant demographics.
 
-### 4. How to Afford Your First Utah Home (refresh)
+### 3. How to Afford Your First Utah Home (refresh)
 - **Proposal type**: UPDATE: refresh afford-your-first-utah-home
 - **Primary keyword**: how to afford a house in utah
 - **Secondary keywords / LSI variants**: first time home buyer utah, house hacking utah, utah housing affordability 2027, buy a duplex utah, basement apartment utah
@@ -115,3 +96,4 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - [x] 2026-12-17 - REFRESHED: Live-In Flip Playbook for Utah Starter Homes
 -->
 - [x] 2026-12-03 - Can I Rent Out My Basement in Utah? What Makes It Legal
+- [x] 2026-12-03 - Using an FHA Loan on a Utah Duplex: How It Works for House Hackers
