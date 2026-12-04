@@ -8,6 +8,46 @@
       "has": [{ "type": "host", "value": "www.utahhousehack.com" }],
       "destination": "https://utahhousehack.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/ig",
+      "destination": "/links/?utm_source=instagram&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/ig/",
+      "destination": "/links/?utm_source=instagram&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/links/?utm_source=tiktok&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/tt/",
+      "destination": "/links/?utm_source=tiktok&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/links/?utm_source=youtube&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/yt/",
+      "destination": "/links/?utm_source=youtube&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/links/?utm_source=facebook&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
+    },
+    {
+      "source": "/fb/",
+      "destination": "/links/?utm_source=facebook&utm_medium=social&utm_campaign=linkinbio",
+      "permanent": false
     }
   ]
 }
