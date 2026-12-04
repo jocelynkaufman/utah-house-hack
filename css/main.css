@@ -612,61 +612,6 @@ section { padding: 4rem 0; }
   border-top: 1px solid rgba(255,255,255,0.1);
 }
 
-/* ===== Newsletter band ===== */
-.newsletter-band {
-  background: var(--brand-dark-green);
-  color: #fff;
-  padding: 4rem 0;
-  position: relative;
-  overflow: hidden;
-}
-.newsletter-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 50%, rgba(232, 168, 124, 0.18) 0%, transparent 60%);
-  pointer-events: none;
-}
-.newsletter-band .container { position: relative; }
-.newsletter-band .inner {
-  max-width: 540px;
-  margin: 0 auto;
-  text-align: center;
-}
-.newsletter-band h2 { color: #fff; }
-.newsletter-band p { color: rgba(255,255,255,0.85); margin-bottom: 1.75rem; }
-.newsletter-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  max-width: 440px;
-  margin: 0 auto;
-}
-.newsletter-form input[type="email"] {
-  flex: 1 1 220px;
-  padding: 0.85rem 1rem;
-  border: none;
-  border-radius: var(--radius);
-  font-family: inherit;
-  font-size: 1rem;
-  background: rgba(255,255,255,0.95);
-  color: var(--text);
-  min-width: 0;
-}
-.newsletter-form button {
-  padding: 0.85rem 1.4rem;
-  background: var(--brand-orange);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius);
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.newsletter-form button:hover { background: var(--brand-dark-orange); }
-
 /* ===== Strategy cards ===== */
 .strategy-card {
   background: #fff;
