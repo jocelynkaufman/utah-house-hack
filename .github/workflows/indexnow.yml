@@ -1,0 +1,48 @@
+name: IndexNow (tell Bing about changed pages)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find changed files
+        id: diff
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            echo "--all" > changed.txt
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || echo "$BEFORE" | grep -q '^0*$'; then BEFORE="HEAD~1"; fi
+            git diff --name-only "$BEFORE" "${{ github.sha }}" > changed.txt || git diff --name-only HEAD~1 HEAD > changed.txt
+          fi
+          cat changed.txt
+
+      - name: Wait for Vercel to publish the new version
+        run: |
+          # Vercel deploys main in about a minute; give it time so Bing crawls the new page.
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://utahhousehack.com/6f681d12adbbf0245f1b5d4ef18285a2.txt)
+            [ "$code" = "200" ] && break
+            sleep 15
+          done
+          sleep 90
+
+      - name: Submit to IndexNow
+        run: xargs -d '\n' -a changed.txt python3 _automation/indexnow-submit.py
