@@ -17,7 +17,9 @@ priority_for() {
     "what-is-house-hacking-utah")       echo "0.9" ;;
     "afford-your-first-utah-home")      echo "0.9" ;;
     "starter-home-to-dream-home-utah")  echo "0.9" ;;
+    "live-in-flip-utah")                echo "0.9" ;;
     "utah-house-hack-calculator")       echo "0.8" ;;
+    "utah-house-hacking-realtor-jocelyn-stoddard") echo "0.8" ;;
     "contact")                          echo "0.5" ;;
     privacy-policy|terms-and-conditions) echo "0.2" ;;
     *)                                  echo "0.5" ;;
