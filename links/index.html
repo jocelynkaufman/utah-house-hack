@@ -137,6 +137,17 @@
     color: var(--brand-dark-green);
   }
 
+  button.links-btn {
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+  }
+  .links-form-toggle .links-form-arrow {
+    margin-left: 0.5rem;
+    display: inline-block;
+    font-size: 0.9em;
+    line-height: 1;
+  }
+
   .links-form-card {
     background: #fff;
     border: 1px solid #e3eaea;
@@ -219,7 +230,15 @@
     Run your house hack numbers
   </a>
 
-  <div class="links-form-card">
+  <button type="button"
+          class="links-btn links-btn-outline links-form-toggle"
+          id="links-form-toggle"
+          aria-expanded="false"
+          aria-controls="links-form-card">
+    <span>Have a question? Get in touch</span><span class="links-form-arrow" aria-hidden="true">▾</span>
+  </button>
+
+  <div class="links-form-card" id="links-form-card" hidden>
     <h2>Have a question or want help with your numbers?</h2>
     <div id="links-form"></div>
   </div>
@@ -288,16 +307,22 @@
     } catch (e) {}
   }
 
-  // --- Build the GHL form iframe src with the page's UTMs + social_platform ---
+  // --- GHL form: collapsible, lazy-loaded on first expand ---
+  var formCard = document.getElementById('links-form-card');
   var formHost = document.getElementById('links-form');
-  if (formHost && !formHost.querySelector('iframe')) {
-    var allowedPlatforms = { instagram: 1, tiktok: 1, youtube: 1, facebook: 1 };
+  var formToggle = document.getElementById('links-form-toggle');
+  var formArrow = formToggle && formToggle.querySelector('.links-form-arrow');
+  var iframeBuilt = false;
+  var formOpenedOnce = false;
+
+  function buildFormIframe() {
+    if (iframeBuilt || !formHost) return;
     var formId = 't8SxGOJOBjwzIFj6PuCD';
     var formUrl = new URL('https://go.stoddgroup.com/widget/form/' + formId);
     ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
       if (utms[k]) formUrl.searchParams.set(k, utms[k]);
     });
-    if (source && allowedPlatforms[source]) {
+    if (source && codeMap[source]) {
       formUrl.searchParams.set('social_platform', source);
     }
     var iframe = document.createElement('iframe');
@@ -316,6 +341,43 @@
     iframe.setAttribute('data-layout-iframe-id', 'inline-' + formId);
     iframe.setAttribute('data-form-id', formId);
     formHost.appendChild(iframe);
+    iframeBuilt = true;
+  }
+
+  function setFormOpen(open) {
+    if (!formCard || !formToggle) return;
+    if (open) {
+      formCard.hidden = false;
+      formToggle.setAttribute('aria-expanded', 'true');
+      if (formArrow) formArrow.textContent = '▴';
+      buildFormIframe();
+      if (!formOpenedOnce) {
+        formOpenedOnce = true;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'form_open', {
+            form_name: 'links',
+            page_path: location.pathname,
+            transport_type: 'beacon'
+          });
+        }
+      }
+    } else {
+      formCard.hidden = true;
+      formToggle.setAttribute('aria-expanded', 'false');
+      if (formArrow) formArrow.textContent = '▾';
+    }
+  }
+
+  if (formToggle) {
+    formToggle.addEventListener('click', function(){
+      var isOpen = formToggle.getAttribute('aria-expanded') === 'true';
+      setFormOpen(!isOpen);
+    });
+  }
+
+  // Auto-open if the page URL has #message
+  if (location.hash === '#message') {
+    setFormOpen(true);
   }
 
   // --- GA4 links_click event for guide + calculator buttons ---
