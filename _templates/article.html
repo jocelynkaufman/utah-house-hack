@@ -1,0 +1,254 @@
+<!-- ============================================================
+  Article template for Utah House Hack auto-published posts.
+
+  Placeholders the weekly routine fills in:
+    {{TITLE}}            — article title, 55-65 chars, keyword-forward
+    {{TITLE_SHORT}}      — short title for breadcrumb (optional; defaults to {{TITLE}})
+    {{SLUG}}             — url-safe slug used in canonical, OG URL, folder name, and hero path
+    {{META_DESCRIPTION}} — 150-160 chars
+    {{DATE_ISO}}         — e.g. 2026-12-03
+    {{DATE_HUMAN}}       — e.g. December 3, 2026
+    {{TAG_CHIPS}}        — rendered tag anchor spans (use TAG_HTML_PATTERN below)
+    {{TAGS_JSON}}        — JSON array of tag slugs for related-article matching
+    {{BODY_HTML}}        — article body: <p>, <h2>, <h3>, <ul>, <ol>, <strong>, <a>, <blockquote>, .callout blocks
+    {{RELATED_CARDS}}    — 3 related-article anchor cards (use RELATED_HTML_PATTERN below)
+    {{ARTICLE_SCHEMA_JSON}} — the Article+BreadcrumbList+FAQPage @graph JSON for JSON-LD
+
+  Hero image is generated automatically by _automation/generate-hero.py at
+  <slug>/hero.webp (1200x630 WebP) using the article's primary tag palette.
+  The template references it by SLUG in og:image / twitter:image only — no on-page render.
+  Readers go straight from title to body; the hero exists solely as the social-share card
+  and for use on socials (Instagram, Facebook, LinkedIn).
+
+  Patterns the routine uses when rendering:
+    TAG_HTML_PATTERN = '<a href="/blog/?tag={slug}" class="tag-chip">{name}</a>'
+    RELATED_HTML_PATTERN — copy from any existing article's Related Reading section
+============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-358KNRXBWX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    gtag('config', 'G-358KNRXBWX');
+  }
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{TITLE}} - Utah House Hack</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<link rel="canonical" href="https://utahhousehack.com/{{SLUG}}/">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://utahhousehack.com/{{SLUG}}/">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:image" content="https://utahhousehack.com/{{SLUG}}/hero.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Utah House Hack">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="https://utahhousehack.com/{{SLUG}}/hero.webp">
+<meta property="article:published_time" content="{{DATE_ISO}}T00:00:00+00:00">
+<meta property="article:modified_time" content="{{DATE_ISO}}T00:00:00+00:00">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/logo-icon.png">
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css">
+
+<script type="application/ld+json">
+{{ARTICLE_SCHEMA_JSON}}
+</script>
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" class="brand-link">
+      <img src="/logo-icon.png" alt="Utah House Hack logo" width="42" height="42">
+      <span>Utah House Hack</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/what-is-house-hacking-utah/">What Is House Hacking</a></li>
+      <li class="dropdown">
+        <button type="button" aria-haspopup="true">
+          Strategies
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="/afford-your-first-utah-home/">Afford Your First Home</a></li>
+          <li><a href="/starter-home-to-dream-home-utah/">Starter Home to Dream Home</a></li>
+        </ul>
+      </li>
+      <li><a href="/utah-house-hack-calculator/">Calculator</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call&booking_source=utahhousehack.com" class="nav-cta" target="_blank" rel="noopener">Book a Call</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="hamburger-btn">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/">Home</a>
+    <a href="/what-is-house-hacking-utah/">What Is House Hacking</a>
+    <a href="/afford-your-first-utah-home/">Afford Your First Home</a>
+    <a href="/starter-home-to-dream-home-utah/">Starter Home to Dream Home</a>
+    <a href="/utah-house-hack-calculator/">Calculator</a>
+    <a href="/blog/">Blog</a>
+    <a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call&booking_source=utahhousehack.com" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
+  </div>
+</header>
+
+<main>
+
+<nav aria-label="Breadcrumb" class="container-narrow" style="padding-top: 2rem;">
+  <ol style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0;padding:0;list-style:none;color:var(--text-muted);font-size:0.875rem;align-items:center">
+    <li><a href="/" style="color:var(--brand-dark-green);text-decoration:none;font-weight:500">Home</a></li>
+    <li aria-hidden="true" style="color:#9ca3af">›</li>
+    <li><a href="/blog/" style="color:var(--brand-dark-green);text-decoration:none;font-weight:500">Blog</a></li>
+    <li aria-hidden="true" style="color:#9ca3af">›</li>
+    <li style="color:var(--text-muted)" aria-current="page">{{TITLE_SHORT}}</li>
+  </ol>
+</nav>
+
+<article class="container-narrow" style="padding-top: 2rem; padding-bottom: 4rem;">
+  <header style="margin-bottom: 2rem;">
+    <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">{{DATE_HUMAN}} <span style="color:#9ca3af">· Updated {{DATE_HUMAN}}</span></div>
+    <h1 style="font-size: clamp(2rem, 4.5vw, 2.75rem); margin-bottom: 1rem; line-height: 1.2;">{{TITLE}}</h1>
+    <div class="tag-chip-row">
+      {{TAG_CHIPS}}
+    </div>
+  </header>
+
+  <div class="prose">
+{{BODY_HTML}}
+  </div>
+
+  <div class="author-card">
+    <img src="/jocelyn-stoddard.webp" alt="Jocelyn Stoddard" width="400" height="400">
+    <div>
+      <p class="author-name">Jocelyn Stoddard</p>
+      <p class="author-bio">Utah REALTOR with <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">Stodd Group</a>. House hacker turned agent — helping Utah first-time buyers and move-up owners afford a home through house hacking.</p>
+      <a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call&booking_source=utahhousehack.com" target="_blank" rel="noopener" class="author-cta">Book a free call with me &rarr;</a>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>Disclaimer:</strong> This article is for general educational purposes only &mdash; not legal, tax, lending or investment advice. Loan terms, rates, payments, taxes, and city rules change; confirm current details with a qualified lender, CPA, attorney, or licensed Utah REALTOR before acting. Utah House Hack, Stodd Group Real Estate, and Jocelyn Stoddard make no guarantees about outcomes and are not responsible for decisions made based on this content. Jocelyn Stoddard is a licensed Utah REALTOR with Stodd Group Real Estate, brokered under Canovo Group. Equal Housing Opportunity.</p>
+  </div>
+
+  <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+    <a href="/blog/" style="color: var(--brand-dark-green); font-weight: 600;">&larr; Back to Blog</a>
+  </footer>
+</article>
+
+<section class="section-cream">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Related Reading</span>
+      <h2>Keep learning on this topic</h2>
+    </div>
+    <div class="grid-3">
+{{RELATED_CARDS}}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container-narrow" style="text-align: center;">
+    <h2>Think house hacking might be your path?</h2>
+    <p style="margin-bottom: 2rem;">Run your own numbers in the calculator, or book a free call to talk through your situation.</p>
+    <div class="hero-cta-row" style="justify-content: center;">
+      <a href="/utah-house-hack-calculator/" class="btn btn-primary btn-lg">Run my numbers</a>
+      <a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call&booking_source=utahhousehack.com" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Book a free call</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="/logo-icon.png" alt="Utah House Hack" width="37" height="56"><span>Utah House Hack</span></div>
+        <p class="tagline">Educational resource for Utah house hackers, first-time buyers, and move-up owners thinking about rentals.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/utahhousehack" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1 0-1.7.2-2.1.3-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.1.4-.3 1-.3 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1.1.2 1.7.3 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.1 1 .3 2.1.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1 0 1.7-.2 2.1-.3.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.1-.4.3-1 .3-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1.1-.2-1.7-.3-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.1-1-.3-2.1-.3-1.2-.1-1.6-.1-4.7-.1zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zm5.2-3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/utahhousehack" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6V14h2.8v8h3.1z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@utahhousehack" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.8 4.8 0 01-3.1-1.1 4.8 4.8 0 01-1.6-2.7h-3.1v13.5c0 1.3-1 2.3-2.3 2.3a2.3 2.3 0 010-4.6c.2 0 .4 0 .6.1V10.2c-.2 0-.4 0-.6 0a5.5 5.5 0 100 11 5.5 5.5 0 005.5-5.5V9.9a7.9 7.9 0 004.6 1.5V8.2a4.9 4.9 0 01-2.1-.5l1.1-2z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@utahhousehack" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2c-.3-1-1-1.8-2-2C19.4 3.7 12 3.7 12 3.7s-7.4 0-9.5.5c-1 .3-1.8 1-2 2C0 8.3 0 12 0 12s0 3.7.5 5.8c.3 1 1 1.8 2 2 2.1.5 9.5.5 9.5.5s7.4 0 9.5-.5c1-.3 1.8-1 2-2 .5-2.1.5-5.8.5-5.8s0-3.7-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/what-is-house-hacking-utah/">What Is House Hacking</a></li>
+          <li><a href="/afford-your-first-utah-home/">Afford Your First Home</a></li>
+          <li><a href="/starter-home-to-dream-home-utah/">Starter Home to Dream Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/utah-house-hack-calculator/">House Hack Calculator</a></li>
+          <li><a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group-website?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call&booking_source=utahhousehack.com" target="_blank" rel="noopener">Book a Call</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-compliance">
+        <p style="margin: 0 0 0.75rem 0; color: rgba(255, 255, 255, 0.65);">For education only. Not legal, tax, lending or investment advice. Talk to a qualified lender, tax professional or attorney about your situation.</p>
+        Utah House Hack is a project of <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">Stodd Group</a>, a real estate team brokered by Canovo Group. Equal Housing Opportunity.
+      </div>
+      <div>&copy; <span id="year"></span> Utah House Hack</div>
+    </div>
+    <div class="footer-family">
+      Resources: <a href="https://stoddgroup.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">stoddgroup.com</a> · <a href="https://utahinvestorhub.com/?utm_source=utahhousehack&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">utahinvestorhub.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var hb = document.getElementById('hamburger-btn');
+  var mm = document.getElementById('mobile-menu');
+  if (hb && mm) {
+    hb.addEventListener('click', function() {
+      var isOpen = mm.classList.toggle('open');
+      hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+</script>
+
+</body>
+</html>
