@@ -15,25 +15,181 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Utah House Hack Calculator (Coming Soon)</title>
-<meta name="description" content="Interactive tool to see your real monthly cost on a Utah house hack. Launching week 2.">
+<title>Utah House Hack Calculator: Model Your Monthly Cost Live</title>
+<meta name="description" content="Free Utah house hack calculator. Model PITI, mortgage insurance, rental income, and effective monthly cost for FHA, conventional, VA, and HomeStyle loans.">
 <link rel="canonical" href="https://utahhousehack.com/utah-house-hack-calculator/">
-<meta name="robots" content="noindex, follow">
+
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://utahhousehack.com/utah-house-hack-calculator/">
-<meta property="og:title" content="Utah House Hack Calculator (Coming Soon)">
-<meta property="og:description" content="Interactive tool to see your real monthly cost on a Utah house hack. Launching week 2.">
+<meta property="og:title" content="Utah House Hack Calculator">
+<meta property="og:description" content="Model PITI, rental income, and effective monthly cost for your Utah house hack. Free and private — nothing is stored or sent.">
 <meta property="og:image" content="https://utahhousehack.com/logo.png">
 <meta property="og:site_name" content="Utah House Hack">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/logo-icon.png">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/main.css">
+
+<style>
+  /* Calculator-specific styles */
+  .calc-wrap { display: grid; grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0; }
+  @media (min-width: 900px) { .calc-wrap { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+
+  .calc-panel {
+    background: #fff;
+    border: 1px solid rgba(57, 86, 89, 0.15);
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 24px rgba(57, 86, 89, 0.06);
+  }
+  .calc-panel h2 { margin-top: 0; font-size: 1.25rem; }
+
+  .calc-group { margin-bottom: 1.25rem; }
+  .calc-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--brand-dark-green);
+    margin-bottom: 0.4rem;
+  }
+  .calc-group .hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; display: block; }
+  .calc-group input[type="number"],
+  .calc-group select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    border: 1px solid rgba(57, 86, 89, 0.25);
+    border-radius: 8px;
+    background: #fafbfb;
+    font-family: inherit;
+    color: var(--brand-dark-green);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .calc-group input[type="number"]:focus,
+  .calc-group select:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+    background: #fff;
+  }
+
+  .calc-input-prefix { position: relative; }
+  .calc-input-prefix::before {
+    content: attr(data-prefix);
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+  .calc-group.calc-input-prefix input[type="number"] { padding-left: 1.7rem; }
+
+  .calc-input-suffix { position: relative; }
+  .calc-input-suffix::after {
+    content: attr(data-suffix);
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+  .calc-group.calc-input-suffix input[type="number"] { padding-right: 1.9rem; }
+
+  .calc-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* Results */
+  .result-panel {
+    background: var(--brand-dark-green);
+    color: #fff;
+    border-radius: 14px;
+    padding: 1.75rem;
+    position: sticky;
+    top: 100px;
+  }
+  .result-panel h2 { color: #fff; margin-top: 0; font-size: 1.25rem; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+  }
+  .result-row:last-of-type { border-bottom: none; }
+  .result-row .label { color: #cde3e3; }
+  .result-row .value { font-weight: 600; font-family: var(--font-display, 'DM Sans', sans-serif); }
+  .result-row.strong { font-size: 1.05rem; padding: 0.75rem 0; }
+  .result-row.strong .label { color: #fff; font-weight: 600; }
+  .result-row.strong .value { font-size: 1.2rem; color: var(--brand-light-green); }
+
+  .result-section { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+  .result-section h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-orange); margin: 0 0 0.6rem 0; }
+
+  .result-headline {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    margin-top: 1.25rem;
+  }
+  .result-headline .big-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--brand-orange);
+    display: block;
+    font-family: var(--font-display, 'DM Sans', sans-serif);
+    line-height: 1.1;
+  }
+  .result-headline .big-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #cde3e3;
+    margin-top: 0.25rem;
+  }
+
+  .verdict {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .verdict.positive { background: rgba(154, 191, 191, 0.15); border-left: 3px solid var(--brand-light-green); }
+  .verdict.negative { background: rgba(232, 168, 124, 0.15); border-left: 3px solid var(--brand-orange); }
+
+  .calc-reset {
+    background: none;
+    border: 1px solid rgba(57, 86, 89, 0.25);
+    color: var(--brand-dark-green);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 1rem;
+  }
+  .calc-reset:hover { background: var(--brand-light-green); border-color: var(--brand-green); }
+
+  .calc-notes {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(57, 86, 89, 0.1);
+  }
+  .calc-notes ul { padding-left: 1.2rem; }
+  .calc-notes li { margin-bottom: 0.4rem; }
+</style>
+
 </head>
+
 <body>
+
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/" class="brand-link">
@@ -74,26 +230,154 @@
 
 <section class="pillar-hero">
   <div class="container-narrow">
-    <span class="eyebrow">Tool &mdash; coming soon</span>
+    <span class="eyebrow">Free tool</span>
     <h1>Utah House Hack Calculator</h1>
-    <p class="lede">Punch in a Utah price, pick a loan, set your expected rent &mdash; see your real out-of-pocket monthly cost. Launching week 2.</p>
+    <p class="lede">Punch in a specific Utah property and see your real monthly cost after rent. Full PITI, mortgage insurance by loan type, vacancy allowance, and the break-even rent you&rsquo;d need to live for free. Nothing stored, nothing sent &mdash; all math runs in your browser.</p>
   </div>
 </section>
 
 <section>
-  <div class="container-narrow">
-    <article class="prose">
+  <div class="container">
 
-<h2>Coming soon &mdash; week 2</h2>
-<p>The interactive calculator is being built right now. In the meantime, a real Utah example lives in the foundational guide:</p>
-<ul>
-<li><a href="/what-is-house-hacking-utah/#example-a-450-000-utah-duplex-with-fha-3-5-down">See a worked $450,000 Utah duplex example</a></li>
-<li>Or <a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group?utm_source=utahhousehack&amp;utm_medium=website&amp;utm_campaign=book_call_calcstub" target="_blank" rel="noopener">book a free call</a> to walk through numbers on a specific Utah property.</li>
-</ul>
+    <div class="calc-wrap">
 
-    </article>
+      <!-- INPUTS -->
+      <div class="calc-panel">
+        <h2>Property &amp; loan</h2>
+
+        <div class="calc-group calc-input-prefix" data-prefix="$">
+          <label for="price">Property price</label>
+          <input type="number" id="price" min="50000" max="5000000" step="1000" value="415000">
+          <span class="hint">Purchase price of the property.</span>
+        </div>
+
+        <div class="calc-row-2">
+          <div class="calc-group calc-input-suffix" data-suffix="%">
+            <label for="downPct">Down payment</label>
+            <input type="number" id="downPct" min="0" max="100" step="0.5" value="3.5">
+            <span class="hint">3.5% FHA, 5% conv on 2&ndash;4 unit, 0% VA.</span>
+          </div>
+          <div class="calc-group calc-input-suffix" data-suffix="%">
+            <label for="rate">Interest rate</label>
+            <input type="number" id="rate" min="0" max="20" step="0.01" value="7.21">
+            <span class="hint">Freddie Mac PMMS avg late 2026.</span>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <label for="loanType">Loan type</label>
+          <select id="loanType">
+            <option value="fha" selected>FHA (3.5% down, 1&ndash;4 units)</option>
+            <option value="conv5">Conventional (5% down, 2&ndash;4 units)</option>
+            <option value="conv97">Conventional 97 (3% down, SFR, first-time)</option>
+            <option value="va">VA (0% down, veteran)</option>
+            <option value="none">No mortgage insurance</option>
+          </select>
+          <span class="hint">Determines MI/PMI treatment in the math.</span>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Carrying costs</h2>
+
+        <div class="calc-row-2">
+          <div class="calc-group calc-input-suffix" data-suffix="%">
+            <label for="taxRate">Property tax rate</label>
+            <input type="number" id="taxRate" min="0" max="5" step="0.01" value="0.57">
+            <span class="hint">Utah statewide average.</span>
+          </div>
+          <div class="calc-group calc-input-prefix" data-prefix="$">
+            <label for="insurance">Home insurance / yr</label>
+            <input type="number" id="insurance" min="0" max="20000" step="50" value="1440">
+            <span class="hint">Typical Utah range $1,100&ndash;$1,900.</span>
+          </div>
+        </div>
+
+        <div class="calc-group calc-input-prefix" data-prefix="$">
+          <label for="hoa">HOA dues / month</label>
+          <input type="number" id="hoa" min="0" max="2000" step="5" value="0">
+          <span class="hint">Leave at $0 if no HOA.</span>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Rental income</h2>
+
+        <div class="calc-group calc-input-prefix" data-prefix="$">
+          <label for="rent">Projected rent / month (from rented unit or rooms)</label>
+          <input type="number" id="rent" min="0" max="20000" step="25" value="1800">
+          <span class="hint">Use rent comps from similar nearby units.</span>
+        </div>
+
+        <div class="calc-group calc-input-suffix" data-suffix="%">
+          <label for="vacancy">Vacancy &amp; non-payment allowance</label>
+          <input type="number" id="vacancy" min="0" max="25" step="1" value="5">
+          <span class="hint">Industry norm: 5&ndash;8%.</span>
+        </div>
+
+        <button type="button" class="calc-reset" id="reset-btn">Reset to defaults</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="result-panel" id="result-panel">
+        <h2>Your monthly math</h2>
+
+        <div class="result-section" style="margin-top: 0.25rem; padding-top: 0;">
+          <h3>Monthly payment (PITI + MI)</h3>
+          <div class="result-row"><span class="label">Principal &amp; interest</span><span class="value" id="r-pi">&mdash;</span></div>
+          <div class="result-row"><span class="label">Property tax</span><span class="value" id="r-tax">&mdash;</span></div>
+          <div class="result-row"><span class="label">Home insurance</span><span class="value" id="r-ins">&mdash;</span></div>
+          <div class="result-row"><span class="label">Mortgage insurance</span><span class="value" id="r-mi">&mdash;</span></div>
+          <div class="result-row"><span class="label">HOA</span><span class="value" id="r-hoa">&mdash;</span></div>
+          <div class="result-row strong"><span class="label">Total PITI + MI</span><span class="value" id="r-piti">&mdash;</span></div>
+        </div>
+
+        <div class="result-section">
+          <h3>After rental income</h3>
+          <div class="result-row"><span class="label">Gross rent</span><span class="value" id="r-rent">&mdash;</span></div>
+          <div class="result-row"><span class="label">Vacancy / non-payment</span><span class="value" id="r-vac">&mdash;</span></div>
+          <div class="result-row"><span class="label">Effective rent</span><span class="value" id="r-netrent">&mdash;</span></div>
+        </div>
+
+        <div class="result-headline">
+          <span class="big-number" id="r-oop">&mdash;</span>
+          <span class="big-label" id="r-oop-label">Your out-of-pocket per month</span>
+        </div>
+
+        <div class="result-section">
+          <h3>Other numbers to know</h3>
+          <div class="result-row"><span class="label">Loan amount</span><span class="value" id="r-loan">&mdash;</span></div>
+          <div class="result-row"><span class="label">Cash to close (est.)</span><span class="value" id="r-cash">&mdash;</span></div>
+          <div class="result-row"><span class="label">Break-even rent needed</span><span class="value" id="r-break">&mdash;</span></div>
+        </div>
+
+        <div class="verdict" id="verdict">Enter your numbers and your verdict will appear here.</div>
+      </div>
+
+    </div>
+
+    <div class="calc-notes">
+      <strong style="color: var(--brand-dark-green);">How this calculator works:</strong>
+      <ul>
+        <li><strong>FHA MI:</strong> 1.75% upfront financed into the loan + 0.55% annual on the base loan amount, divided by 12 (approximation of the standard FHA MIP for loans with LTV &gt; 95%).</li>
+        <li><strong>Conventional 5% down (2&ndash;4 unit):</strong> approximated at 0.65% annual PMI. Actual PMI depends on your credit score and lender; real quotes may be higher or lower.</li>
+        <li><strong>Conventional 97 (3% down, SFR):</strong> approximated at 0.85% annual PMI.</li>
+        <li><strong>VA:</strong> no monthly mortgage insurance. The 2.15% funding fee for first-use 0%-down is treated as financed and included in the loan amount.</li>
+        <li><strong>Cash to close:</strong> down payment + roughly 3% of price for closing costs and prepaids. Your actual costs depend on lender fees, title, and prepaids.</li>
+        <li><strong>Break-even rent:</strong> the monthly rent your rented unit(s) would need to produce to get your out-of-pocket to $0 (after vacancy allowance).</li>
+      </ul>
+      <p style="margin-top: 1.25rem;">This calculator is for education only and does not constitute a loan estimate, pre-qualification, or any form of financial advice. Confirm actual numbers with a licensed Utah lender before acting.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-card" style="margin-top: 3rem;">
+      <h3>Want someone to pressure-test your numbers?</h3>
+      <p>The calculator gets you 80% of the way there. The last 20% &mdash; rent comps for your specific neighborhood, which lender to call, how your credit affects your real rate &mdash; is faster to figure out in a 30-minute conversation. Zero pressure, zero cost.</p>
+      <a href="https://go.stoddgroup.com/widget/bookings/intro-call-stodd-group?utm_source=utahhousehack&utm_medium=website&utm_campaign=book_call_calculator&booking_source=utahhousehack.com" class="btn btn-orange btn-lg" target="_blank" rel="noopener">
+        Book a free call
+        <svg class="arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
   </div>
 </section>
+
 </main>
 
 <footer class="site-footer">
@@ -154,6 +438,7 @@
 </footer>
 
 <script>
+  // Mobile menu toggle
   document.getElementById('year').textContent = new Date().getFullYear();
   var hb = document.getElementById('hamburger-btn');
   var mm = document.getElementById('mobile-menu');
@@ -163,6 +448,170 @@
       hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
+
+  // =========================================
+  // Utah House Hack Calculator
+  // =========================================
+
+  var DEFAULTS = {
+    price: 415000,
+    downPct: 3.5,
+    rate: 7.21,
+    loanType: 'fha',
+    taxRate: 0.57,
+    insurance: 1440,
+    hoa: 0,
+    rent: 1800,
+    vacancy: 5
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    var rounded = Math.round(n);
+    return '$' + rounded.toLocaleString('en-US');
+  }
+
+  function num(id, fallback) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+
+  // MI/PMI treatment by loan type.
+  // Returns { annualMiRate, upfrontFeePct, hasMonthlyMi }
+  function miConfig(loanType) {
+    switch (loanType) {
+      case 'fha':    return { annualMiRate: 0.0055, upfrontFeePct: 0.0175, hasMonthlyMi: true };
+      case 'conv5':  return { annualMiRate: 0.0065, upfrontFeePct: 0,      hasMonthlyMi: true };
+      case 'conv97': return { annualMiRate: 0.0085, upfrontFeePct: 0,      hasMonthlyMi: true };
+      case 'va':     return { annualMiRate: 0,      upfrontFeePct: 0.0215, hasMonthlyMi: false };
+      default:       return { annualMiRate: 0,      upfrontFeePct: 0,      hasMonthlyMi: false };
+    }
+  }
+
+  // Standard amortization payment.
+  function monthlyPI(loan, annualRatePct) {
+    if (loan <= 0) return 0;
+    var r = (annualRatePct / 100) / 12;
+    var n = 360; // 30-year fixed
+    if (r === 0) return loan / n;
+    return loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  }
+
+  function compute() {
+    var price = Math.max(num('price', DEFAULTS.price), 0);
+    var downPct = Math.min(Math.max(num('downPct', DEFAULTS.downPct), 0), 100);
+    var rate = Math.max(num('rate', DEFAULTS.rate), 0);
+    var loanType = $('loanType').value;
+    var taxRate = Math.max(num('taxRate', DEFAULTS.taxRate), 0);
+    var insurance = Math.max(num('insurance', DEFAULTS.insurance), 0);
+    var hoa = Math.max(num('hoa', DEFAULTS.hoa), 0);
+    var rent = Math.max(num('rent', DEFAULTS.rent), 0);
+    var vacancy = Math.min(Math.max(num('vacancy', DEFAULTS.vacancy), 0), 100);
+
+    var mi = miConfig(loanType);
+    var downAmt = price * (downPct / 100);
+    var baseLoan = price - downAmt;
+
+    // Upfront fee (FHA MIP, VA funding fee) is financed on top of base loan.
+    var financedFee = baseLoan * mi.upfrontFeePct;
+    var loanAmt = baseLoan + financedFee;
+
+    var pi = monthlyPI(loanAmt, rate);
+    var monthlyTax = (price * (taxRate / 100)) / 12;
+    var monthlyIns = insurance / 12;
+    var monthlyMi = mi.hasMonthlyMi ? (baseLoan * mi.annualMiRate) / 12 : 0;
+
+    var piti = pi + monthlyTax + monthlyIns + monthlyMi + hoa;
+
+    var effectiveRent = rent * (1 - vacancy / 100);
+    var oop = piti - effectiveRent;
+
+    // Break-even rent: what gross rent (before vacancy) would make oop === 0?
+    // effectiveRentNeeded = piti; rentNeeded = piti / (1 - vacancy/100)
+    var denom = 1 - vacancy / 100;
+    var breakEvenRent = denom > 0 ? piti / denom : piti;
+
+    // Cash to close: down payment + roughly 3% of price for closing costs + prepaids.
+    var cashToClose = downAmt + price * 0.03;
+
+    // Write results.
+    $('r-pi').textContent = fmt(pi);
+    $('r-tax').textContent = fmt(monthlyTax);
+    $('r-ins').textContent = fmt(monthlyIns);
+    $('r-mi').textContent = fmt(monthlyMi);
+    $('r-hoa').textContent = fmt(hoa);
+    $('r-piti').textContent = fmt(piti);
+
+    $('r-rent').textContent = fmt(rent);
+    $('r-vac').textContent = '-' + fmt(rent - effectiveRent).replace('$', '$');
+    $('r-netrent').textContent = fmt(effectiveRent);
+
+    // Headline out-of-pocket, with sign treatment.
+    var oopEl = $('r-oop');
+    var oopLabelEl = $('r-oop-label');
+    if (oop <= 0) {
+      oopEl.textContent = '+' + fmt(Math.abs(oop));
+      oopEl.style.color = 'var(--brand-light-green)';
+      oopLabelEl.textContent = 'Your cash flow per month (in your pocket)';
+    } else {
+      oopEl.textContent = fmt(oop);
+      oopEl.style.color = 'var(--brand-orange)';
+      oopLabelEl.textContent = 'Your out-of-pocket per month';
+    }
+
+    $('r-loan').textContent = fmt(loanAmt);
+    $('r-cash').textContent = fmt(cashToClose);
+    $('r-break').textContent = fmt(breakEvenRent);
+
+    // Verdict.
+    var verdict = $('verdict');
+    verdict.classList.remove('positive', 'negative');
+    var coverage = piti > 0 ? (effectiveRent / piti) * 100 : 0;
+    if (oop <= 0) {
+      verdict.classList.add('positive');
+      verdict.innerHTML = '<strong>Rent covers your mortgage.</strong> Your tenant(s) pay for your housing, and you own a ' + fmt(price) + ' asset that\'s building equity. This is as good as a house hack gets.';
+    } else if (coverage >= 70) {
+      verdict.classList.add('positive');
+      verdict.innerHTML = '<strong>Strong house hack.</strong> Rent covers ' + Math.round(coverage) + '% of your PITI. Your effective housing cost is ' + fmt(oop) + ' — usually well below renting a comparable place in the same Utah city.';
+    } else if (coverage >= 40) {
+      verdict.classList.add('positive');
+      verdict.innerHTML = '<strong>Workable house hack.</strong> Rent covers ' + Math.round(coverage) + '% of your PITI. You\'re paying ' + fmt(oop) + '/month to own instead of rent — reasonable if you want the equity and optionality.';
+    } else if (coverage > 0) {
+      verdict.classList.add('negative');
+      verdict.innerHTML = '<strong>Thin margin.</strong> Rent only covers ' + Math.round(coverage) + '% of your PITI. This can still work in a premium Utah market where you want to live anyway — just know the math isn\'t doing the heavy lifting here.';
+    } else {
+      verdict.classList.add('negative');
+      verdict.innerHTML = 'Enter a projected rent to see the full house-hack math.';
+    }
+  }
+
+  // Wire up inputs.
+  var inputs = ['price', 'downPct', 'rate', 'loanType', 'taxRate', 'insurance', 'hoa', 'rent', 'vacancy'];
+  inputs.forEach(function(id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', compute);
+    el.addEventListener('change', compute);
+  });
+
+  // Reset button.
+  $('reset-btn').addEventListener('click', function() {
+    $('price').value = DEFAULTS.price;
+    $('downPct').value = DEFAULTS.downPct;
+    $('rate').value = DEFAULTS.rate;
+    $('loanType').value = DEFAULTS.loanType;
+    $('taxRate').value = DEFAULTS.taxRate;
+    $('insurance').value = DEFAULTS.insurance;
+    $('hoa').value = DEFAULTS.hoa;
+    $('rent').value = DEFAULTS.rent;
+    $('vacancy').value = DEFAULTS.vacancy;
+    compute();
+  });
+
+  // Initial compute on page load.
+  compute();
 </script>
 
 </body>
