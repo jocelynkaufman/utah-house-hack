@@ -33,26 +33,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 
 -->
 
-### 1. Can You Rent Out Your Basement in Utah? What Makes It Legal
-- **Proposal type**: NEW
-- **Primary keyword**: can i rent out my basement in utah
-- **Secondary keywords / LSI variants**: utah internal adu rules, legal basement apartment utah, basement apartment permit salt lake county, owner occupancy adu utah, utah adu laws 2026
-- **Search intent**: informational
-- **Volume gut-check**: med
-- **Competitor coverage gap**: lawsonrealestateteam.com/blog/can-you-rent-out-a-basement-apartment-in-salt-lake-city (Aug 2026) covers Salt Lake City only: no Utah County/Davis/Weber rules, no SB 284 (detached ADU law, eff. Oct 1 2026), egress mentioned once with no checklist. elkstonebasements.com/renting-a-basement-apartment-in-utah is a Colorado contractor page: no Utah Code citations, no city-specific rules ("call planning"). The provo.com result in that SERP returned a 404 when fetched (Dec 2026). No ranking page has a full house-hack cash-flow example.
-- **PAA questions**:
-  1. Do you need a permit to rent out your basement?
-  2. What happens if I finish my basement without a permit in Utah?
-  3. What makes a basement legal to rent?
-  4. Can you rent out a finished basement?
-- **Cluster back-link candidates**: afford-your-first-utah-home, what-is-house-hacking-utah, utah-house-hack-calculator
-- **Tags**: strategies, utah-cities
-- **Compliance exposure**: city rules
-- **Angle**: A buyer's checklist for whether a basement apartment is legally rentable under Utah's internal-ADU law and Wasatch Front city rules: owner-occupancy declarations, rental licenses, egress, and the risk of buying an unpermitted unit.
-- **Why it ranks**: Current top results are single-city or citation-free, and none cites the current Utah statute.
-- **Writer notes**: Verify the current internal-ADU statute cite (sources point to Utah Code 10-21-303 for cities / 17-80-303 for counties; older pages cite 10-9a-530). Differentiate from stoddgroup.com/utah-adu-house-hacking (that post covers building an ADU; this one covers legality and renting) and link to it.
-
-### 2. Using an FHA Loan on a Utah Duplex: How It Works for House Hackers
+### 1. Using an FHA Loan on a Utah Duplex: How It Works for House Hackers
 - **Proposal type**: NEW
 - **Primary keyword**: fha loan duplex utah
 - **Secondary keywords / LSI variants**: fha 2 unit loan limit utah, fha self sufficiency test, fha rental income duplex, fha vs conventional duplex, owner occupied duplex loan utah
@@ -71,7 +52,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: Every ranking page is a lender sales page with no county 2-unit limits and no worked example.
 - **Writer notes**: fha.com's limits page is paywalled; pull 2026 2-unit county limits from HUD's FHA limit lookup.
 
-### 3. House Hacking Taxes: What Utah Owner-Occupants Can Deduct (and What Happens When You Sell)
+### 2. House Hacking Taxes: What Utah Owner-Occupants Can Deduct (and What Happens When You Sell)
 - **Proposal type**: NEW
 - **Primary keyword**: house hacking taxes
 - **Secondary keywords / LSI variants**: house hacking depreciation, rental portion of primary residence, section 121 depreciation recapture, renting rooms in your home taxes, utah income tax rental property
@@ -89,7 +70,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: No ranking page works the sale math or mentions Utah.
 - **Writer notes**: Utah flat rate is 4.5% for 2025; confirm the 2026 rate (tax.utah.gov updates in early January) before stating it. Cross-link to the Utah Investor Hub tax-benefits post rather than compete with it.
 
-### 4. How to Rent Out Rooms in Your House in Utah (Legally)
+### 3. How to Rent Out Rooms in Your House in Utah (Legally)
 - **Proposal type**: NEW
 - **Primary keyword**: how to rent out rooms in my house utah
 - **Secondary keywords / LSI variants**: rent by the room utah rules, unrelated occupants limit utah, room rental lease utah, utah rental business license, can i rent out 3 rooms in my house
@@ -108,7 +89,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: The SERP is listings and forum threads, with no Utah-specific owner guide.
 - **Writer notes**: The current text of the unrelated-occupant statute (Utah Code 10-9a-505.5 or its recodified successor) and Provo/Logan limits were NOT verified at research time; verify before stating any number. Frame around rental demand near universities, never tenant demographics.
 
-### 5. How to Afford Your First Utah Home (refresh)
+### 4. How to Afford Your First Utah Home (refresh)
 - **Proposal type**: UPDATE: refresh afford-your-first-utah-home
 - **Primary keyword**: how to afford a house in utah
 - **Secondary keywords / LSI variants**: first time home buyer utah, house hacking utah, utah housing affordability 2027, buy a duplex utah, basement apartment utah
@@ -133,3 +114,4 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - [x] 2026-12-10 - FHA vs Conventional for a Utah Duplex: Which Fits a House Hacker?
 - [x] 2026-12-17 - REFRESHED: Live-In Flip Playbook for Utah Starter Homes
 -->
+- [x] 2026-12-03 - Can I Rent Out My Basement in Utah? What Makes It Legal
