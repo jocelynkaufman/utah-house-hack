@@ -43,7 +43,7 @@
   .links-page {
     max-width: 480px;
     margin: 0 auto;
-    padding: 2rem 1.25rem 3rem;
+    padding: 0.75rem 1.25rem 3rem;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -54,7 +54,7 @@
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 0 0.25rem;
+    padding: 0 0 0.25rem;
   }
   .links-header img {
     width: 72px;
@@ -175,9 +175,10 @@
   }
   #links-form iframe {
     width: 100%;
-    min-height: 540px;
+    min-height: 905px;
     background: transparent;
-    border: 0;
+    border: none;
+    border-radius: 3px;
     display: block;
     margin-top: -2.5rem;
   }
@@ -332,6 +333,7 @@
     }
     var iframe = document.createElement('iframe');
     iframe.src = formUrl.toString();
+    iframe.style.cssText = 'width:100%;height:100%;border:none;border-radius:3px';
     iframe.id = 'inline-' + formId;
     iframe.title = 'Utah House Hack - links form';
     iframe.setAttribute('data-layout', "{'id':'INLINE'}");
@@ -342,9 +344,11 @@
     iframe.setAttribute('data-deactivation-type', 'neverDeactivate');
     iframe.setAttribute('data-deactivation-value', '');
     iframe.setAttribute('data-form-name', 'Utah House Hack - links form');
-    iframe.setAttribute('data-height', '540');
+    iframe.setAttribute('data-height', '905');
     iframe.setAttribute('data-layout-iframe-id', 'inline-' + formId);
     iframe.setAttribute('data-form-id', formId);
+    iframe.setAttribute('data-cookie-consent', 'true');
+    iframe.setAttribute('data-cookie-consent-provider', 'auto');
     formHost.appendChild(iframe);
     iframeBuilt = true;
   }
@@ -406,7 +410,7 @@
 })();
 </script>
 
-<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+<script src="https://go.stoddgroup.com/js/form_embed.js" defer></script>
 <script defer src="/js/track.js"></script>
 
 </body>
