@@ -1,3 +1,13 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "buildCommand": "./scripts/build-sitemap.sh",
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.utahhousehack.com" }],
+      "destination": "https://utahhousehack.com/:path*",
+      "permanent": true
+    }
+  ]
 }
