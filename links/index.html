@@ -234,9 +234,11 @@
     <a class="links-btn links-btn-outline" href="/starter-home-to-dream-home-utah/" data-link-text="Starter home → dream home">
       Starter home &rarr; dream home
     </a>
+    <!-- Hidden until /blog/ lists at least one article; uncomment to restore.
     <a class="links-btn links-btn-outline" href="/blog/" data-link-text="All guides">
       All guides
     </a>
+    -->
   </div>
 
   <hr class="links-divider">
@@ -279,6 +281,9 @@
       url.searchParams.set('utm_campaign', 'linkinbio');
       url.searchParams.set('utm_content', 'uhh' + code);
       url.searchParams.set('booking_source', 'utahhousehack.com');
+      if (source && codeMap[source]) {
+        url.searchParams.set('social_platform', source);
+      }
       bookBtn.href = url.toString();
     } catch (e) {}
   }
