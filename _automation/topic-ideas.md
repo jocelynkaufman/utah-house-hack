@@ -33,24 +33,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 
 -->
 
-### 1. How to Afford Your First Utah Home (refresh)
-- **Proposal type**: UPDATE: refresh afford-your-first-utah-home
-- **Primary keyword**: how to afford a house in utah
-- **Secondary keywords / LSI variants**: first time home buyer utah, house hacking utah, utah housing affordability 2027, buy a duplex utah, basement apartment utah
-- **Search intent**: informational
-- **Volume gut-check**: high
-- **Competitor coverage gap**: The top results (Reddit thread, utahfirst.com first-time buyer guide, ksl.com "how much you need to earn," ivoryhomes.com, bybeeandcorealty.com "How Much House Can You Afford in Utah? 2026") don't offer house hacking as the way to afford a home, judging from SERP titles and snippets (pages not fetched). The refresh is mainly about fixing problems on our own page.
-- **PAA questions**:
-  1. How much do I need to make to afford a house in Utah?
-  2. How do people typically afford houses in Utah?
-  3. What is the 3-3-3 rule for buying a house?
-- **Cluster back-link candidates**: what-is-house-hacking-utah, starter-home-to-dream-home-utah, utah-house-hack-calculator
-- **Tags**: getting-started, financing
-- **Compliance exposure**: Fair Housing, city rules
-- **Angle**: Fix on-page problems: Setup C lists Cedar City and St. George (outside the service area); room-tenant description names groups ("grad students, young professionals…"); the "no special zoning" claim ignores unrelated-occupant limits; the ADU statute cite (10-9a-530) looks out of date; add SB 284. Link to topics 1, 2, 4.
-- **Why it ranks**: Highest-volume query in the cluster, and a 2027-fresh page is the only result offering house hacking as the answer.
-
-### 2. Utah's New Detached ADU Law: Can You Build a Backyard Rental to House Hack?
+### 1. Utah's New Detached ADU Law: Can You Build a Backyard Rental to House Hack?
 - **Proposal type**: NEW
 - **Primary keyword**: can I build a detached ADU in my backyard in Utah
 - **Secondary keywords / LSI variants**: utah detached adu law 2026, 10-21-304 detached accessory dwelling unit, backyard cottage utah rules, adu owner occupancy requirement utah, garage apartment utah
@@ -68,7 +51,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: A brand-new statute with no house-hacker explainer yet; the results are the statute, one brokerage blog, and city PDFs.
 - **Writer notes**: Confirm the 11,000 sq ft threshold and the "specified municipality" definition in the enacted text of 10-21-304. A secondary source cites the threshold, but it was not seen in statute excerpts. PAA questions came from question-style SERP titles, not a live PAA box; verify against a live SERP. Distinct from the basement article (internal ADUs); link both ways.
 
-### 3. Can You Buy a Utah Duplex With 5% Down? How the Conventional Multi-Unit Option Works
+### 2. Can You Buy a Utah Duplex With 5% Down? How the Conventional Multi-Unit Option Works
 - **Proposal type**: NEW
 - **Primary keyword**: can you buy a duplex with 5% down
 - **Secondary keywords / LSI variants**: fannie mae 5 down multifamily, conventional loan duplex owner occupied, 2-4 unit conventional loan utah, duplex rental income to qualify, conforming loan limit 2 unit
@@ -86,7 +69,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: The ranking pages are dated news posts and lender pages, with nothing Utah-specific.
 - **Writer notes**: Sits next to the published fha-loan-duplex-utah article. Keep this one focused on conventional and link the two to each other. Verify current Fannie/Freddie selling-guide terms and the 2027 conforming limits (FHFA announces them in late November). PAA questions came from question-style SERP titles; verify against a live SERP.
 
-### 4. House Hacking Insurance in Utah: Homeowners, Landlord, or Both?
+### 3. House Hacking Insurance in Utah: Homeowners, Landlord, or Both?
 - **Proposal type**: NEW
 - **Primary keyword**: do I need landlord insurance if I rent out a room in my house
 - **Secondary keywords / LSI variants**: house hack insurance, owner occupied duplex insurance, HO-3 vs DP-3, rental endorsement homeowners policy, umbrella policy landlord utah
@@ -104,7 +87,7 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - **Why it ranks**: Searchers keep landing on forum threads that contradict each other, and no Utah page answers the question.
 - **Writer notes**: Say to confirm with a licensed insurance agent; don't name or recommend carriers. Utah earthquake coverage is a separate rider; verify before stating it. PAA questions came from SERP titles; verify against a live SERP.
 
-### 5. House Hacking in Ogden, Utah: Duplexes, Older Housing Stock, and What to Check
+### 4. House Hacking in Ogden, Utah: Duplexes, Older Housing Stock, and What to Check
 - **Proposal type**: NEW
 - **Primary keyword**: house hacking ogden utah
 - **Secondary keywords / LSI variants**: ogden duplex for sale, buying a duplex in ogden, ogden rental zoning, ogden short term rental rules, weber county house hack
@@ -134,3 +117,4 @@ The 7 tags: `getting-started`, `financing`, `strategies`, `after-you-buy`, `taxe
 - [x] 2026-12-03 - Using an FHA Loan on a Utah Duplex: How It Works for House Hackers
 - [x] 2026-12-03 - House Hacking Taxes: What Utah Owner-Occupants Can Deduct (and What Happens When You Sell) (published as /house-hacking-taxes-utah/; recorded 2026-12-07)
 - [x] 2026-12-07 - How to Rent Out Rooms in My House in Utah (Legally)
+- [x] 2026-12-08 - REFRESHED: How to Afford Your First Utah Home: The House Hacker's Playbook
